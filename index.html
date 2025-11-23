@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vademécum de Enfermería</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #4fc3f7 0%, #00897b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 420px;
+            overflow: hidden;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Login/Register Screen */
+        .auth-screen {
+            padding: 40px 30px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .logo h1 {
+            color: #00897b;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #00897b;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #26a69a 0%, #00897b 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #00897b;
+            border: 2px solid #00897b;
+        }
+
+        .link-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .link-text a {
+            color: #00897b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Plans Screen */
+        .plans-screen {
+            padding: 30px 20px;
+        }
+
+        .plans-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .plans-header h2 {
+            color: #00897b;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .plans-header p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .plan-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .plan-card.selected {
+            border-color: #00897b;
+            background: linear-gradient(135deg, rgba(0, 137, 123, 0.1) 0%, rgba(38, 166, 154, 0.1) 100%);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #00897b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .plan-badge.free {
+            background: #4caf50;
+        }
+
+        .plan-badge.premium {
+            background: #ff9800;
+        }
+
+        .plan-card h3 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00897b;
+            margin-bottom: 15px;
+        }
+
+        .plan-features {
+            list-style: none;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 14px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .plan-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        /* Home Screen */
+        .home-screen {
+            min-height: 100vh;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #26a69a 0%, #00897b 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h2 {
+            font-size: 22px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+            color: #888;
+        }
+
+        .nav-tab.active {
+            color: #00897b;
+            border-bottom-color: #00897b;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Vademecum Tab */
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .medication-list {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .medication-item {
+            padding: 18px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .medication-item:last-child {
+            border-bottom: none;
+        }
+
+        .medication-item:active {
+            background: #f5f5f5;
+        }
+
+        .medication-item h4 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .medication-item p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Medication Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: #00897b;
+            font-size: 20px;
+        }
+
+        .close-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            color: #666;
+        }
+
+        .modal-info li {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .modal-info strong {
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Calendar Tab */
+        .calendar-controls {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .date-display {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .add-schedule-btn {
+            width: 100%;
+            padding: 14px;
+            background: #00897b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .schedule-list {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .schedule-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #00897b;
+        }
+
+        .schedule-time {
+            font-weight: 600;
+            color: #00897b;
+            margin-bottom: 8px;
+        }
+
+        .schedule-patient {
+            color: #333;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .schedule-med {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .locked-feature {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .locked-feature .lock-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .locked-feature h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .locked-feature p {
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .upgrade-btn {
+            background: linear-gradient(135deg, #26a69a 0%, #00897b 100%);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Map Tab */
+        .map-container {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .floor-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+        }
+
+        .floor-btn {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .floor-btn.active {
+            background: #00897b;
+            color: white;
+            border-color: #00897b;
+        }
+
+        .hospital-map {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            min-height: 300px;
+            position: relative;
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .room {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .room.occupied {
+            border-color: #00897b;
+            background: linear-gradient(135deg, rgba(0, 137, 123, 0.1) 0%, rgba(38, 166, 154, 0.05) 100%);
+        }
+
+        .room.urgent {
+            border-color: #f44336;
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.1) 0%, rgba(244, 67, 54, 0.05) 100%);
+        }
+
+        .room-number {
+            font-weight: 700;
+            color: #00897b;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .room-patient {
+            font-size: 13px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .room-status {
+            font-size: 11px;
+            color: #888;
+            margin-top: 3px;
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+        }
+
+        .room-badge.urgent {
+            background: #f44336;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        .map-legend {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            font-size: 12px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .route-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .route-number {
+            background: #00897b;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .route-info h4 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .route-detail {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+
+        .empty-state-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div class="screen active" id="loginScreen">
+            <div class="auth-screen">
+                <div class="logo">
+                    <div class="logo-icon">💊</div>
+                    <h1>Vademécum de Enfermería</h1>
+                    <p>Tu guía médica profesional</p>
+                </div>
+                <form onsubmit="return login(event)">
+                    <div class="form-group">
+                        <label>Usuario</label>
+                        <input type="text" id="loginUser" placeholder="Ingresa tu usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="loginPass" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                    <button type="submit" class="btn">Iniciar Sesión</button>
+                    <button type="button" class="btn btn-secondary" onclick="showScreen('registerScreen')">Registrarse</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Register Screen -->
+        <div class="screen" id="registerScreen">
+            <div class="auth-screen">
+                <div class="logo">
+                    <div class="logo-icon">💊</div>
+                    <h1>Crear Cuenta</h1>
+                    <p>Únete a nuestra comunidad</p>
+                </div>
+                <form onsubmit="return register(event)">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="regName" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Usuario</label>
+                        <input type="text" id="regUser" placeholder="Elige un usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="regPass" placeholder="Crea una contraseña" required>
+                    </div>
+                    <button type="submit" class="btn">Registrarse</button>
+                    <div class="link-text">
+                        ¿Ya tienes cuenta? <a href="#" onclick="showScreen('loginScreen'); return false;">Inicia sesión</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Plans Screen -->
+        <div class="screen" id="plansScreen">
+            <div class="plans-screen">
+                <div class="plans-header">
+                    <h2>Elige tu Plan</h2>
+                    <p>Selecciona el plan que mejor se adapte a tus necesidades</p>
+                </div>
+
+                <div class="plan-card" onclick="selectPlan('basico')">
+                    <span class="plan-badge free">GRATIS</span>
+                    <h3>Plan Básico</h3>
+                    <div class="plan-price">$0<span style="font-size:16px">/mes</span></div>
+                    <ul class="plan-features">
+                        <li>Acceso completo al Vademécum</li>
+                        <li>Búsqueda de medicamentos</li>
+                        <li>Información detallada</li>
+                        <li>Actualizaciones regulares</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card" onclick="selectPlan('pro')">
+                    <span class="plan-badge">PRO</span>
+                    <h3>Plan Pro</h3>
+                    <div class="plan-price">$5.000<span style="font-size:16px">/mes</span></div>
+                    <ul class="plan-features">
+                        <li>Todo lo del Plan Básico</li>
+                        <li>Calendario de medicamentos</li>
+                        <li>Organización por paciente</li>
+                        <li>Recordatorios personalizados</li>
+                        <li>Historial de administración</li>
+                    </ul>
+                </div>
+
+                <div class="plan-card" onclick="selectPlan('premium')">
+                    <span class="plan-badge premium">PREMIUM</span>
+                    <h3>Plan Premium</h3>
+                    <div class="plan-price">$15.000<span style="font-size:16px">/mes</span></div>
+                    <ul class="plan-features">
+                        <li>Todo lo del Plan Pro</li>
+                        <li>Mapa interactivo de rutas</li>
+                        <li>Optimización de visitas</li>
+                        <li>Información completa de pacientes</li>
+                        <li>Navegación GPS integrada</li>
+                        <li>Soporte prioritario 24/7</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Screen -->
+        <div class="screen" id="homeScreen">
+            <div class="home-screen">
+                <div class="header">
+                    <h2 id="userName">Bienvenido</h2>
+                    <p id="userPlan">Plan Básico</p>
+                </div>
+
+                <div class="nav-tabs">
+                    <div class="nav-tab active" onclick="switchTab('vademecum')">📚 Vademécum</div>
+                    <div class="nav-tab" onclick="switchTab('calendar')">📅 Calendario</div>
+                    <div class="nav-tab" onclick="switchTab('map')">🗺️ Mapa</div>
+                </div>
+
+                <div class="content">
+                    <!-- Vademecum Tab -->
+                    <div class="tab-content active" id="vademecumTab">
+                        <div class="search-box">
+                            <input type="text" id="searchMed" placeholder="Buscar medicamento..." oninput="searchMedication()">
+                        </div>
+                        <div class="medication-list" id="medicationList"></div>
+                    </div>
+
+                    <!-- Calendar Tab -->
+                    <div class="tab-content" id="calendarTab">
+                        <div id="calendarContent"></div>
+                    </div>
+
+                    <!-- Map Tab -->
+                    <div class="tab-content" id="mapTab">
+                        <div id="mapContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medication Detail Modal -->
+    <div class="modal" id="medModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalMedName"></h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <ul class="modal-info" id="modalMedInfo"></ul>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = { name: '', username: '', plan: 'basico' };
+        let selectedPlan = 'basico';
+
+        const medications = [
+            {
+                id: 1,
+                generico: 'Paracetamol',
+                comercial: 'Dolex',
+                indicaciones: 'Alivio de dolor leve a moderado y fiebre.',
+                dosis: '500 mg cada 4-6 horas, según necesidad.',
+                presentaciones: 'Tabletas de 500 mg.',
+                mecanismo: 'Inhibe la síntesis de prostaglandinas en el sistema nervioso central.',
+                cuidados: 'Monitorear función hepática, evitar dosis altas para prevenir toxicidad hepática.'
+            },
+            {
+                id: 2,
+                generico: 'Ibuprofeno',
+                comercial: 'Advil',
+                indicaciones: 'Antiinflamatorio, analgésico y antipirético para dolor moderado.',
+                dosis: '400 mg cada 6-8 horas con alimentos.',
+                presentaciones: 'Tabletas de 400 mg, suspensión oral.',
+                mecanismo: 'Inhibe las enzimas COX-1 y COX-2, reduciendo prostaglandinas.',
+                cuidados: 'Administrar con alimentos, monitorear función renal, evitar en pacientes con úlcera gástrica.'
+            },
+            {
+                id: 3,
+                generico: 'Amoxicilina',
+                comercial: 'Amoxil',
+                indicaciones: 'Infecciones bacterianas del tracto respiratorio, urinario y otros.',
+                dosis: '500 mg cada 8 horas durante 7-10 días.',
+                presentaciones: 'Cápsulas de 500 mg, suspensión oral.',
+                mecanismo: 'Antibiótico betalactámico que inhibe la síntesis de pared celular bacteriana.',
+                cuidados: 'Verificar alergias a penicilinas, completar tratamiento completo, monitorear reacciones alérgicas.'
+            },
+            {
+                id: 4,
+                generico: 'Clopidogrel',
+                comercial: 'Plavix',
+                indicaciones: 'Prevención de eventos cardiovasculares en pacientes con enfermedad arterial.',
+                dosis: '75 mg una vez al día.',
+                presentaciones: 'Tabletas de 75 mg.',
+                mecanismo: 'Inhibidor de la agregación plaquetaria, bloquea receptores ADP.',
+                cuidados: 'Monitorear signos de sangrado, evitar uso con otros anticoagulantes sin supervisión médica.'
+            },
+            {
+                id: 5,
+                generico: 'Metformina',
+                comercial: 'Glucophage',
+                indicaciones: 'Control de glucemia en diabetes tipo 2.',
+                dosis: '500-850 mg dos veces al día con alimentos.',
+                presentaciones: 'Tabletas de 500 mg, 850 mg.',
+                mecanismo: 'Reduce producción hepática de glucosa y mejora sensibilidad a insulina.',
+                cuidados: 'Administrar con alimentos, monitorear función renal, vigilar signos de acidosis láctica.'
+            },
+            {
+                id: 6,
+                generico: 'Omeprazol',
+                comercial: 'Prilosec',
+                indicaciones: 'Tratamiento de úlcera péptica, reflujo gastroesofágico.',
+                dosis: '20 mg una vez al día antes del desayuno.',
+                presentaciones: 'Cápsulas de 20 mg.',
+                mecanismo: 'Inhibidor de bomba de protones, reduce secreción ácida gástrica.',
+                cuidados: 'Tomar antes de alimentos, no triturar las cápsulas, uso prolongado puede afectar absorción de B12.'
+            }
+        ];
+
+        const schedules = [
+            { time: '08:00', patient: 'María García', age: '65 años', medication: 'Metformina 850mg' },
+            { time: '10:30', patient: 'José Rodríguez', age: '72 años', medication: 'Clopidogrel 75mg' },
+            { time: '14:00', patient: 'Ana Martínez', age: '58 años', medication: 'Omeprazol 20mg' }
+        ];
+
+        const routes = [
+            { 
+                number: 1, 
+                patient: 'María García, 65 años', 
+                location: 'Piso 2 - Habitación 201',
+                symptoms: 'Diabetes tipo 2, hipertensión',
+                medications: 'Metformina 850mg - 08:00, Enalapril 10mg - 08:00',
+                time: '08:00 - 08:30'
+            },
+            { 
+                number: 2, 
+                patient: 'José Rodríguez, 72 años', 
+                location: 'Piso 3 - Habitación 315',
+                symptoms: 'Post-infarto, anticoagulación',
+                medications: 'Clopidogrel 75mg - 10:30, Atorvastatina 40mg - 22:00',
+                time: '10:30 - 11:00'
+            },
+            { 
+                number: 3, 
+                patient: 'Ana Martínez, 58 años', 
+                location: 'Piso 1 - Habitación 105',
+                symptoms: 'Gastritis crónica, reflujo',
+                medications: 'Omeprazol 20mg - 14:00',
+                time: '14:00 - 14:30'
+            }
+        ];
+
+        const hospitalFloors = {
+            1: [
+                { room: '101', patient: 'Carlos Méndez', status: 'Estable', time: '09:00' },
+                { room: '102', patient: null, status: 'Disponible', time: null },
+                { room: '103', patient: 'Laura Díaz', status: 'Estable', time: '11:00' },
+                { room: '104', patient: null, status: 'Disponible', time: null },
+                { room: '105', patient: 'Ana Martínez', status: 'Urgente', time: '14:00', urgent: true },
+                { room: '106', patient: 'Pedro Sánchez', status: 'Estable', time: '15:00' }
+            ],
+            2: [
+                { room: '201', patient: 'María García', status: 'Urgente', time: '08:00', urgent: true },
+                { room: '202', patient: 'Roberto López', status: 'Estable', time: '09:30' },
+                { room: '203', patient: null, status: 'Disponible', time: null },
+                { room: '204', patient: 'Carmen Ruiz', status: 'Estable', time: '13:00' },
+                { room: '205', patient: null, status: 'Disponible', time: null },
+                { room: '206', patient: 'Luis Morales', status: 'Estable', time: '16:00' }
+            ],
+            3: [
+                { room: '301', patient: 'Sandra Vega', status: 'Estable', time: '08:30' },
+                { room: '302', patient: null, status: 'Disponible', time: null },
+                { room: '303', patient: 'Miguel Torres', status: 'Estable', time: '10:00' },
+                { room: '304', patient: null, status: 'Disponible', time: null },
+                { room: '305', patient: 'Elena Castro', status: 'Estable', time: '12:00' },
+                { room: '306', patient: 'José Rodríguez', status: 'Urgente', time: '10:30', urgent: true }
+            ],
+            4: [
+                { room: '401', patient: 'Patricia Núñez', status: 'Estable', time: '07:30' },
+                { room: '402', patient: 'Alberto Gómez', status: 'Estable', time: '09:00' },
+                { room: '403', patient: null, status: 'Disponible', time: null },
+                { room: '404', patient: 'Isabel Ramírez', status: 'Estable', time: '14:30' },
+                { room: '405', patient: null, status: 'Disponible', time: null },
+                { room: '406', patient: null, status: 'Disponible', time: null }
+            ]
+        };
+
+        let currentFloor = 2;
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function login(e) {
+            e.preventDefault();
+            // Temporalmente acepta cualquier entrada y continúa
+            currentUser.username = 'Usuario';
+            currentUser.name = 'Usuario';
+            
+            showScreen('plansScreen');
+            return false;
+        }
+
+        function register(e) {
+            e.preventDefault();
+            // Temporalmente acepta cualquier entrada y continúa
+            currentUser.name = 'Usuario';
+            currentUser.username = 'Usuario';
+            
+            showScreen('plansScreen');
+            return false;
+        }
+
+        function selectPlan(plan) {
+            selectedPlan = plan;
+            currentUser.plan = plan;
+            
+            document.querySelectorAll('.plan-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            
+            setTimeout(() => {
+                document.getElementById('userName').textContent = `Hola, ${currentUser.name}`;
+                document.getElementById('userPlan').textContent = `Plan ${plan.charAt(0).toUpperCase() + plan.slice(1)}`;
+                loadMedications();
+                updateTabContent();
+                showScreen('homeScreen');
+            }, 300);
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            
+            if (tab === 'vademecum') {
+                document.getElementById('vademecumTab').classList.add('active');
+            } else if (tab === 'calendar') {
+                document.getElementById('calendarTab').classList.add('active');
+                loadCalendar();
+            } else if (tab === 'map') {
+                document.getElementById('mapTab').classList.add('active');
+                loadMap();
+            }
+        }
+
+        function loadMedications() {
+            const list = document.getElementById('medicationList');
+            list.innerHTML = medications.map(med => `
+                <div class="medication-item" onclick="showMedDetail(${med.id})">
+                    <h4>${med.generico}</h4>
+                    <p>${med.comercial}</p>
+                </div>
+            `).join('');
+        }
+
+        function searchMedication() {
+            const search = document.getElementById('searchMed').value.toLowerCase();
+            const filtered = medications.filter(med => 
+                med.generico.toLowerCase().includes(search) || 
+                med.comercial.toLowerCase().includes(search)
+            );
+            
+            const list = document.getElementById('medicationList');
+            list.innerHTML = filtered.map(med => `
+                <div class="medication-item" onclick="showMedDetail(${med.id})">
+                    <h4>${med.generico}</h4>
+                    <p>${med.comercial}</p>
+                </div>
+            `).join('');
+        }
+
+        function showMedDetail(id) {
+            const med = medications.find(m => m.id === id);
+            document.getElementById('modalMedName').textContent = `${med.generico} (${med.comercial})`;
+            document.getElementById('modalMedInfo').innerHTML = `
+                <li><strong>Indicaciones:</strong> ${med.indicaciones}</li>
+                <li><strong>Dosis:</strong> ${med.dosis}</li>
+                <li><strong>Presentaciones:</strong> ${med.presentaciones}</li>
+                <li><strong>Mecanismo de Acción:</strong> ${med.mecanismo}</li>
+                <li><strong>Cuidados de Enfermería:</strong> ${med.cuidados}</li>
+            `;
+            document.getElementById('medModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('medModal').classList.remove('active');
+        }
+
+        function loadCalendar() {
+            const container = document.getElementById('calendarContent');
+            
+            if (currentUser.plan === 'basico') {
+                container.innerHTML = `
+                    <div class="locked-feature">
+                        <div class="lock-icon">🔒</div>
+                        <h3>Función Bloqueada</h3>
+                        <p>El calendario de medicamentos está disponible en el Plan Pro y Premium</p>
+                        <button class="upgrade-btn" onclick="showScreen('plansScreen')">Mejorar Plan</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const today = new Date().toLocaleDateString('es-ES', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            container.innerHTML = `
+                <div class="calendar-controls">
+                    <div class="date-display">${today}</div>
+                    <button class="add-schedule-btn" onclick="alert('Función de agregar horario próximamente')">
+                        + Agregar Horario
+                    </button>
+                </div>
+                <div class="schedule-list">
+                    <h3 style="margin-bottom: 15px; color: #333;">Horarios de Hoy</h3>
+                    ${schedules.map(schedule => `
+                        <div class="schedule-item">
+                            <div class="schedule-time">⏰ ${schedule.time}</div>
+                            <div class="schedule-patient">👤 ${schedule.patient} - ${schedule.age}</div>
+                            <div class="schedule-med">💊 ${schedule.medication}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function loadMap() {
+            const container = document.getElementById('mapContent');
+            
+            if (currentUser.plan !== 'premium') {
+                container.innerHTML = `
+                    <div class="locked-feature">
+                        <div class="lock-icon">🔒</div>
+                        <h3>Función Bloqueada</h3>
+                        <p>El mapa interactivo de rutas está disponible solo en el Plan Premium</p>
+                        <button class="upgrade-btn" onclick="showScreen('plansScreen')">Mejorar a Premium</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="map-container">
+                    <h3 style="color: #00897b; margin-bottom: 15px; font-size: 18px;">🏥 Hospital Santa María</h3>
+                    
+                    <div style="background: #00897b; color: white; padding: 12px; border-radius: 8px; margin-bottom: 15px; text-align: center; font-weight: 600;">
+                        📍 Ruta Optimizada del Día - 3 Pacientes Prioritarios
+                    </div>
+
+                    <div class="floor-selector">
+                        <button class="floor-btn" onclick="changeFloor(1)">Piso 1</button>
+                        <button class="floor-btn active" onclick="changeFloor(2)">Piso 2</button>
+                        <button class="floor-btn" onclick="changeFloor(3)">Piso 3</button>
+                        <button class="floor-btn" onclick="changeFloor(4)">Piso 4</button>
+                    </div>
+                    
+                    <div class="hospital-map">
+                        <div id="mapFloorContent"></div>
+                    </div>
+
+                    <div class="map-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4caf50;"></div>
+                            <span>Estable</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f44336;"></div>
+                            <span>Urgente</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #e0e0e0;"></div>
+                            <span>Disponible</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #333; margin: 20px 0 15px 0; font-size: 16px;">📋 Pacientes Prioritarios de Hoy</h3>
+                
+                ${routes.map(route => `
+                    <div class="route-card">
+                        <div style="display: flex; align-items: start; margin-bottom: 10px;">
+                            <span class="route-number">${route.number}</span>
+                            <div style="flex: 1;">
+                                <h4>${route.patient}</h4>
+                                <div class="route-detail">📍 ${route.location}</div>
+                                <div class="route-detail">🕐 ${route.time}</div>
+                            </div>
+                        </div>
+                        <div style="background: white; padding: 12px; border-radius: 8px; margin-top: 10px;">
+                            <div class="route-detail"><strong>Síntomas:</strong> ${route.symptoms}</div>
+                            <div class="route-detail"><strong>Medicamentos:</strong> ${route.medications}</div>
+                        </div>
+                        <button style="width: 100%; padding: 10px; margin-top: 10px; background: #4caf50; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" 
+                                onclick="alert('Navegando a ${route.location}')">
+                            🧭 Ir a habitación
+                        </button>
+                    </div>
+                `).join('')}
+            `;
+
+            renderFloorMap(currentFloor);
+        }
+
+        function changeFloor(floor) {
+            currentFloor = floor;
+            document.querySelectorAll('.floor-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            renderFloorMap(floor);
+        }
+
+        function renderFloorMap(floor) {
+            const rooms = hospitalFloors[floor];
+            const container = document.getElementById('mapFloorContent');
+            
+            container.innerHTML = `
+                <h4 style="color: #00897b; margin-bottom: 12px; font-size: 16px;">Piso ${floor}</h4>
+                <div class="map-grid">
+                    ${rooms.map(room => `
+                        <div class="room ${room.patient ? (room.urgent ? 'urgent' : 'occupied') : ''}" 
+                             onclick="${room.patient ? `showRoomInfo('${room.room}', '${room.patient}', '${room.time}', '${room.status}')` : ''}">
+                            ${room.patient && room.urgent ? '<div class="room-badge urgent"></div>' : ''}
+                            ${room.patient && !room.urgent ? '<div class="room-badge"></div>' : ''}
+                            <div class="room-number">Hab. ${room.room}</div>
+                            ${room.patient ? `
+                                <div class="room-patient">${room.patient}</div>
+                                <div class="room-status">🕐 ${room.time}</div>
+                            ` : '<div class="room-status">Disponible</div>'}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function showRoomInfo(room, patient, time, status) {
+            alert(`Habitación ${room}\n\nPaciente: ${patient}\nHorario: ${time}\nEstado: ${status}`);
+        }
+
+        function updateTabContent() {
+            loadCalendar();
+            loadMap();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('medModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
